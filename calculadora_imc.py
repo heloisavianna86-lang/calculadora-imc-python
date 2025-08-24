@@ -1,4 +1,3 @@
-# calculadora_imc.py
 def calcular_imc(peso, altura):
     return peso / (altura ** 2)
 
@@ -17,19 +16,30 @@ def classificar_imc(imc):
         return "Obesidade Grau III"
 
 def main():
-    print("=== Calculadora de IMC ===")
-    try:
-        peso = float(input("Digite seu peso em kg: "))
-        altura = float(input("Digite sua altura em metros: "))
+    while True:
+        print("\n=== Calculadora de IMC ===")
+        try:
+            peso = float(input("Digite seu peso em kg: "))
+            altura = float(input("Digite sua altura em metros: "))
 
-        imc = calcular_imc(peso, altura)
-        classificacao = classificar_imc(imc)
+            if peso <= 0 or altura <= 0:
+                print("Peso e altura devem ser maiores que zero.")
+                continue
 
-        print(f"\nSeu IMC é: {imc:.2f}")
-        print(f"Classificação: {classificacao}")
+            imc = calcular_imc(peso, altura)
+            classificacao = classificar_imc(imc)
 
-    except ValueError:
-        print("Erro: Por favor, insira números válidos.")
+            print(f"\nSeu IMC é: {imc:.2f}")
+            print(f"Classificação: {classificacao}")
+        except ValueError:
+            print("Erro: Por favor, digite valores numéricos válidos.")
+            continue
+
+        # Pergunta se quer repetir
+        repetir = input("\nDeseja calcular novamente? (s/n): ").strip().lower()
+        if repetir != 's':
+            print("Encerrando a calculadora. Até mais!")
+            break
 
 if __name__ == "__main__":
     main()
